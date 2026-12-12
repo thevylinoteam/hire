@@ -1,0 +1,22 @@
+begin;
+insert into auth.users(id,email) values('23e51446-9ef2-46e0-84ec-b7ac27595311','test-a@example.invalid');
+set local role authenticated;
+set local request.jwt.claims='{"sub":"23e51446-9ef2-46e0-84ec-b7ac27595311","role":"authenticated"}';
+do $$ declare a jsonb;begin
+a:=public.hire_trial('IN','view')->'rows';
+if a->0->>'price' is distinct from '4900' or a->1->>'price'<>'4100' or a->2->>'price'<>'3300' or a->3->>'price' is not null then raise exception 'ranking';end if;
+perform public.hire_trial('IN','visit',1,4900,null,1);
+a:=public.hire_trial('IN','visit',1,4900,null,1)->'rows';
+if a->0->>'balance'<>'45100' or a->0->>'rank' is not null then raise exception 'cap';end if;
+perform public.hire_trial('IN','save',1,6000,20000);
+a:=public.hire_trial('IN','visit',1,4900,null,1);
+if a->>'message' not like 'Repeat%' then raise exception 'repeat';end if;
+a:=public.hire_trial('US','view')->'rows';
+if a->0->>'price'<>'301' or a->0->>'balance'<>'2000' then raise exception 'US';end if;
+perform public.hire_trial('IN','toggle',2);
+perform public.hire_trial('IN','toggle',3);
+a:=public.hire_trial('IN','toggle',4)->'rows';
+if a->0->>'price'<>'1000' then raise exception 'floor';end if;
+a:=public.hire_trial('IN','reset')->'rows';
+if a->0->>'balance'<>'50000' or a->0->>'clicks'<>'0' then raise exception 'reset';end if;
+end $$;rollback;select 'passed' as result;

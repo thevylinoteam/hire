@@ -26,3 +26,7 @@
 .hireJoin .btn:last-child{background:var(--green)}
 .hireJoin pre{font:inherit;white-space:pre-wrap;line-height:1.9;padding:16px;background:var(--cream);user-select:all}
 .hireJoin [role=alert]{color:#962b16;margin-top:16px}
+
+.hireSearch{max-width:1050px}.hireJoin .filters{display:grid;grid-template-columns:1.4fr 1fr 1fr;align-items:end}.hireJoin .filters label{min-width:0;margin:0}
+.reviewItem{padding:24px 0;border-top:1px solid var(--line);margin-top:22px}.reviewItem h3,.reviewItem summary{margin:12px 0}.reviewItem summary{cursor:pointer;font-weight:700}.reviewItem div{align-items:center}.reviewItem pre{user-select:text}.hireSearch header{flex-wrap:wrap}
+@media(max-width:720px){.hireJoin .filters{grid-template-columns:1fr}.hireSearch header .btn{padding:8px;font-size:13px}}

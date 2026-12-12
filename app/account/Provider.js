@@ -1,5 +1,6 @@
 'use client';
 import {useState} from 'react';
+import Campaign from './Campaign';
 import Trial from './Trial';
 import Application from './Application';
 import {url,key} from './config';
@@ -82,7 +83,7 @@ export default function Account(){
  <a href="/directory">Browse directory →</a></article>
  <p>For corrections or withdrawal, email contact@vylino.com from your verified address.</p></section>:
  <Application email={session.email} submit={submit} busy={busy} failure={error}/>}
- <Trial token={session.token} request={request}/></>:
+ <Campaign request={request} token={session.token} record={record} queue={queue}/><Trial token={session.token} request={request}/></>:
  <section><p>PROVIDER ACCESS</p><h1>{sent?'Check your inbox.':'Your provider account.'}</h1>
  <form onSubmit={auth}>
  {sent?<><p>Enter the code sent to {email}. Check your spam folder if it hasn’t arrived.</p><label>Email code<input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,10}" required/></label></>:

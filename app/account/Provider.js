@@ -50,12 +50,12 @@ export default function Account(){
  {record?<section><p>PROVIDER DASHBOARD</p><h1>{record.profile[0]}</h1>
  <p role="status">Application status: {record.status.replaceAll('_',' ')}</p>
  <p>{record.profile[4]} · {record.profile[5]}</p>
- <p>For corrections or withdrawal, contact contact@vylino.com from your verified email.</p></section>:
+ <p>For corrections or withdrawal, email contact@vylino.com from your verified address.</p></section>:
  <Application email={session.email} submit={submit} busy={busy} failure={error}/>}</>:
  <section><p>PROVIDER ACCESS</p><h1>{sent?'Check your inbox.':'Your provider account.'}</h1>
  <form onSubmit={auth}>
- {sent?<><p>Enter the code sent to {email}.</p><label>Email code<input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,10}" required/></label></>:
- <><p>Sign in or create a free account using your business email.</p><label>Business email<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label></>}
+ {sent?<><p>Enter the code sent to {email}. Check your spam folder if it hasn’t arrived.</p><label>Email code<input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,10}" required/></label></>:
+ <><p>Sign in or create a free account with a one-time code. Use the same email to check your application later.</p><label>Business email<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label></>}
  <div><button className="btn" disabled={busy}>{busy?'Please wait…':sent?'Verify email':'Email me a code'}</button>
  {sent&&<button type="button" className="btn" disabled={busy} onClick={()=>{setSent(false);setError('')}}>Start over</button>}</div>
  {error&&<p role="alert">{error}</p>}</form><a href="/join">Apply by email instead</a></section>}

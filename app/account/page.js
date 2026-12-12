@@ -12,7 +12,7 @@ export default async function AccountPage(){
   }
  }catch{}
  if(ready && process.env.HIRE_EMAIL_OTP_READY!=='false')return <Provider/>;
- return <main className="hireJoin"><a href="/">VYLINO Hire</a><section>
+ return <main className="hireJoin"><a href="/" className="hireLogo"><img src="/vylino-hire.webp" width="720" height="240" alt="VYLINO Hire"/></a><section>
  <p className="eyebrow ink">PROVIDER ACCESS</p><h1>Apply for early access.</h1>
  <p>Account sign-in is {ready?'in preparation':'currently unavailable'}. Developers, studios and agencies can still send an application for manual review.</p>
  <div><a className="btn" href="/join">Start application →</a></div>

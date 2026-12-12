@@ -4,7 +4,7 @@ import {bands,directory,exampleQuote,markets,services,windows} from '../../lib/m
 import {demo as api} from '../../lib/demo.mjs';
 const fmt=(amount,m)=>new Intl.NumberFormat(m==='India'?'en-IN':'en-US',{style:'currency',currency:m==='India'?'INR':'USD',maximumFractionDigits:0}).format(amount);
 const blank={service:'WordPress',market:'India',band:0,timing:1,email:'demo@example.test',goal:''};
-function Wordmark(){return <a href="/" className="wordmark" aria-label="VYLINO Hire home"><span className="logo" aria-hidden="true"><i/><i/></span><span>VYLINO<b>Hire</b></span></a>}
+function Wordmark(){return <a href="/" className="hireLogo"><img src="/vylino-hire.webp" width="720" height="240" alt="VYLINO Hire"/></a>}
 function Person({d,reason=false}){return <><div className="person-head"><div className={'mark '+d.theme}>{d.mark}</div><div><strong>{d.name}</strong><small>{d.category}</small></div></div><p>{d.desc}</p>{reason?<ul className="reasons">{d.reasons.map(s=><li key={s}>{s}</li>)}</ul>:<span className="tag">{d.tag}</span>}</>}
 function Visual(){return <div className="art" aria-hidden="true"><div className="art-top"><span><i/> THE SHORTLIST</span><span>01 / 03</span></div><div className="radar"><i/><i/><i/><span>✦</span></div><div className="fake f1"><i>N</i><span><strong>Northline Studio</strong><small>WordPress · International</small></span><b>↗︎</b></div><div className="fake f2"><i>F</i><span><strong>Fieldwork Commerce</strong><small>Shopify · Migration</small></span><b>↗︎</b></div><div className="fake f3"><i>S</i><span><strong>Signal &amp; Form</strong><small>Design · Build</small></span><b>↗︎</b></div><div className="art-bottom"><span>SKILL · MARKET · BUDGET</span><span>01 — MATCH, NOT ADS</span></div></div>}
 export default function Page(){

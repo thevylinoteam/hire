@@ -57,7 +57,7 @@ export default function Account(){
  }
  if(!url||!key||!key.startsWith('sb_publishable_'))return <main className="hireJoin"><a href="/join">Apply by email →</a></main>;
  return <div className="hireJoin">
- <a href="/">VYLINO Hire</a>
+ <a href="/" className="hireLogo"><img src="/vylino-hire.webp" width="720" height="240" alt="VYLINO Hire"/></a>
  {session?<><p>{session.email} · <button disabled={busy} onClick={async()=>{try{await request('/auth/v1/logout?scope=local',{},session.token)}finally{window.location.replace('/account')}}}>Sign out</button></p>
  {error&&<p role="alert">{error}</p>}
  {queue?<section><p>VYLINO HIRE · ADMIN</p><h1>Review applications</h1>

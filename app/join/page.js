@@ -35,7 +35,7 @@ export default function Join(){
  const body=fields.map(([label],i)=>label+': '+values[i].trim()).join('\n')+'\nI have permission to share these samples and agree to be contacted about this application.';
  const mail='mailto:contact@vylino.com?subject=VYLINO%20Hire%20application&body='+encodeURIComponent(body);
  return <main className="hireJoin">
- <a href="/" className="wordmark">VYLINO <b>Hire</b></a>
+ <a href="/" className="hireLogo"><img src="/vylino-hire.webp" width="720" height="240" alt="VYLINO Hire"/></a>
  <section>
  <p className="eyebrow ink" aria-live="polite">PROVIDER APPLICATION · 0{step+1} / 03</p>
  <h1 ref={title} tabIndex={-1}>{['Introduce yourself.','Show your work.','Review your application.'][step]}</h1>

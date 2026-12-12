@@ -9,7 +9,7 @@ export default async function Directory(){
  if(res.ok)rows=await res.json()
  }catch{}
  return <main className="hireJoin hireSearch">
- <header className="nav"><a className="wordmark" href="/">VYLINO <b>Hire</b></a><a href="/account" className="btn">Provider access</a></header>
+ <header className="nav"><a href="/" className="hireLogo"><img src="/vylino-hire.webp" width="720" height="240" alt="VYLINO Hire"/></a><a href="/account" className="btn">Provider access</a></header>
  <section><p className="eyebrow ink">PROVIDER DIRECTORY</p><h1>Find a developer or agency.</h1>
  {rows?<Browse rows={rows}/>:<p role="alert">The directory is temporarily unavailable. <a href="/directory">Try again</a></p>}
  </section><a href="/">← Back to VYLINO Hire</a></main>

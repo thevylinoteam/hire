@@ -35,3 +35,6 @@
 .hireJoin .trialFields{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}.trialFields label{min-width:0}
 .podium article{background:var(--night);border-radius:12px;padding:14px;color:white}.podium strong{display:block;font-size:20px;margin:8px 0}.podium small{color:var(--gold)}.podium button{background:var(--gold);color:var(--night);border:0;padding:10px 6px;border-radius:6px;font-weight:700;width:100%;font-size:14px}.trial [role=status]{color:var(--green);font-weight:bold}
 @media(max-width:620px){.hireJoin .podium{grid-template-columns:1fr}.podium button{max-width:200px}}
+
+.hireLogo{display:inline-flex;flex-shrink:0;align-items:center;vertical-align:middle}.hireLogo img{display:block;width:clamp(124px,41vw,183px);height:auto}footer .hireLogo{background:var(--paper);border-radius:8px;padding:0 8px}footer .hireLogo img{width:144px}
+@media(max-width:380px){.nav .hireLogo img{width:117px}.nav .btn.compact{padding-inline:9px}}
